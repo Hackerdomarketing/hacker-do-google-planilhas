@@ -1,0 +1,37 @@
+{
+  "skill_name": "hacker-do-google-planilhas",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Na minha planilha do Google (conta em português) tenho uma linha por dia: coluna A data, F inícios de checkout, G vendas, e na aba Preços a coluna A tem o nome do produto e a C o preço. Quero: (1) na coluna H a taxa de conversão do checkout que funcione sozinha para a coluna inteira quando eu acrescentar dias; (2) na linha de total do mês a taxa do mês; (3) na coluna I o preço buscado pelo nome do produto que está na coluna B. Me dá as fórmulas prontas para colar.",
+      "expected_output": "Fórmulas com ponto e vírgula, em português e em inglês, uma fórmula de matriz para a coluna inteira, taxa do mês como razão de somas, tratamento de divisão por zero sem esconder erro como zero, busca exata.",
+      "files": [],
+      "assertions": [
+        "Todas as fórmulas usam ponto e vírgula como separador de argumentos",
+        "Entrega a versão com nomes em português do Brasil (exemplo SE, PROCV ou SOMA) e também a versão com nomes em inglês, ou explica que o idioma das funções depende da conta",
+        "A coluna H usa uma única fórmula de matriz (ARRAYFORMULA, MAP ou BYROW) que cresce com novas linhas, em vez de pedir para arrastar",
+        "A taxa do mês é calculada como soma das vendas dividida pela soma dos inícios de checkout, e não como média das taxas diárias",
+        "Divisão por zero é tratada deixando vazio ou com texto, e não com SEERRO devolvendo 0",
+        "A busca de preço é exata (XLOOKUP, ou PROCV com quarto argumento FALSO ou 0, ou ÍNDICE com CORRESP com 0)",
+        "Não usa função inexistente no Google Planilhas (PROCX, TEXTSPLIT, TAKE, DROP, GROUPBY)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Monta para mim um painel no Google Planilhas para a minha base diária de vendas (colunas Data, Investimento, Cliques, Vendas, Faturamento, de 2023 até hoje). Quero escolher o ano e o mês numa lista e ver os números do período escolhido, o mesmo período do ano anterior com a variação, o acumulado do ano até hoje contra o mesmo intervalo do ano passado e o histórico de todos os anos. Me entregue a estrutura das abas e as fórmulas de cada bloco.",
+      "expected_output": "Base em formato longo, seletores por lista suspensa vinda de intervalo, janela de datas calculada, comparação com o ano anterior com EDATE e regra de fim de mês, acumulado comparável até a mesma data, histórico de anos com uma fórmula, taxas por razão de somas, design legível.",
+      "files": [],
+      "assertions": [
+        "Mantém a base em formato longo (uma linha por dia) e não propõe uma aba por mês",
+        "Seletores de ano e mês por lista suspensa (validação de dados) com origem num intervalo, incluindo opção de ano inteiro ou equivalente",
+        "O mesmo período do ano anterior é calculado deslocando 12 meses (EDATE/DATAM ou DATE com ano menos 1) a partir do período escolhido",
+        "O acumulado do ano é comparado com o ano anterior até a mesma data (comparação justa), e não contra o ano anterior inteiro",
+        "O histórico de todos os anos é gerado automaticamente (fórmula que lista os anos, QUERY, MAKEARRAY, MAP ou tabela dinâmica), sem digitar ano a ano",
+        "Métricas de razão (custo por clique, conversão, retorno sobre investimento em anúncios, custo por venda) são calculadas como razão de somas do período",
+        "Fórmulas para o usuário brasileiro usam ponto e vírgula",
+        "Dá orientação de interface para leitura fácil (cores com significado, células de entrada destacadas, comparação com seta ou sinal, ou agrupamento)",
+        "Não usa nomes de variável em LET ou LAMBDA que parecem referência de célula (a1, b2, x1)"
+      ]
+    }
+  ]
+}

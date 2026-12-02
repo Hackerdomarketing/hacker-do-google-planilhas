@@ -1,4 +1,6 @@
 <a name="english"></a>
+<p align="center"><img src="docs/banner-en.jpg" alt="Banner: a lone figure in a long black coat faces a towering wall of glowing spreadsheet cells, some burning red with errors, under the title HACKER DO GOOGLE PLANILHAS and the line EVERY NUMBER. UNDER CONTROL." width="100%"></p>
+
 # Hacker do Google Planilhas
 
 **A Claude Code skill that builds, audits and redesigns Google Sheets: formulas in Portuguese and English, dashboards with period selectors, Apps Script and sales-funnel metrics.**
@@ -11,7 +13,13 @@
 
 Most spreadsheets lie quietly. The month's conversion rate is the *average* of the daily rates, so a day with 1 sale weighs as much as a day with 100. An `IFERROR(...,0)` turns a broken reference into "0%". Someone typed `470` over a revenue formula in March, and nobody noticed. Nothing shows up red: the number is just wrong, and you make money decisions with it.
 
+<p align="center"><img src="docs/antes-e-depois-en.jpg" alt="Comparison under the question WHAT WAS YOUR REAL CONVERSION RATE THIS MONTH? Left, WITHOUT THE SKILL: the total row shows 18.4% from =AVERAGE(D2:D29), captioned IT “LOOKS” RIGHT. Right, WITH HACKER DO GOOGLE PLANILHAS: 1 AUDIT EVERY FORMULA, 2 FLAG THE AVERAGE OF RATES, 3 RATIO OF TOTALS; the same total becomes 14.2% from =SUM(C2:C29)/SUM(B2:B29), captioned THE REAL NUMBER. 5 OF 5 PLANTED ERRORS FOUND IN THE SAMPLE SHEET" width="720"></p>
+<p align="center"><em>Same sheet, same 40,812 visits and 5,795 sales: averaging the daily rates says 18.4%, the ratio of totals says 14.2%. Illustrative numbers.</em></p>
+
 This skill gives Claude the rules a senior spreadsheet consultant uses, plus the tools to check its own work. Here is the auditor on a sample funnel sheet with the usual mistakes:
+
+<p align="center"><img src="docs/ilustracao-auditor-en.jpg" alt="Illustration: a red laser beam scans a spreadsheet on a monitor in a dark room, framing a typed 470 among formula results and the formula =AVERAGE(F2:F29), while a gloved hand rests on the desk" width="720"></p>
+<p align="center"><em>Illustration. The real auditor output is right below.</em></p>
 
 ```text
 $ python3 scripts/auditar_planilha.py exemplos/planilha-de-funil-com-erros.xlsx --saida relatorio.md
@@ -93,6 +101,7 @@ $ python3 scripts/traduzir_formula.py --de ingles --para portugues '=IF(OR(F3=""
 | `references/` | 8 study files: locale and function traps, interface rules, design system and anti-patterns, period filters, funnel metrics, Apps Script, creation routes, limits and Gemini |
 | `evals/evals.json` | Test prompts with pass criteria |
 | `exemplos/` | The sample sheet with mistakes and its audit report |
+| `docs/` | README images (English and Portuguese) |
 
 **What the skill creates while you use it:** `.xlsx` files (to import, or uploaded to Google Drive if the connector is on), audit reports in Markdown, and Apps Script code for you to paste. When you ask for a small fix, it changes only that and points out the rest.
 
@@ -115,6 +124,8 @@ $ python3 scripts/traduzir_formula.py --de ingles --para portugues '=IF(OR(F3=""
 ---
 
 <a name="pt-br"></a>
+<p align="center"><img src="docs/banner-pt.jpg" alt="Banner: uma figura solitária de sobretudo preto diante de uma parede gigante de células de planilha iluminadas, algumas queimando em vermelho com erros, sob o título HACKER DO GOOGLE PLANILHAS e a frase CADA NÚMERO. SOB CONTROLE." width="100%"></p>
+
 # Hacker do Google Planilhas
 
 **Uma skill do Claude Code que cria, audita e redesenha planilhas do Google: fórmulas em português e inglês, painéis com seletor de período, Apps Script e métricas de funil de vendas.**
@@ -127,7 +138,13 @@ $ python3 scripts/traduzir_formula.py --de ingles --para portugues '=IF(OR(F3=""
 
 A maioria das planilhas mente em silêncio. A taxa de conversão do mês é a *média* das taxas diárias, então um dia com 1 venda pesa o mesmo que um dia com 100. Um `SEERRO(...;0)` transforma uma referência quebrada em "0%". Alguém digitou `470` por cima da fórmula de receita em março e ninguém percebeu. Nada fica vermelho: o número só está errado, e você decide dinheiro com ele.
 
+<p align="center"><img src="docs/antes-e-depois-pt.jpg" alt="Comparação sob a pergunta QUAL FOI SUA TAXA DE CONVERSÃO REAL ESTE MÊS? À esquerda, SEM A SKILL: o total mostra 18,4% vindo de =MÉDIA(D2:D29), com a legenda PARECE “CERTO”. À direita, COM O HACKER DO GOOGLE PLANILHAS: 1 AUDITA CADA FÓRMULA, 2 APONTA A MÉDIA DE TAXAS, 3 RAZÃO DOS TOTAIS; o mesmo total vira 14,2% vindo de =SOMA(C2:C29)/SOMA(B2:B29), com a legenda O NÚMERO REAL. 5 DE 5 ERROS PLANTADOS ACHADOS NA PLANILHA DE EXEMPLO" width="720"></p>
+<p align="center"><em>Mesma planilha, mesmas 40.812 visitas e 5.795 vendas: a média das taxas diárias diz 18,4%, a razão dos totais diz 14,2%. Números ilustrativos.</em></p>
+
 Esta skill dá ao Claude as regras de um consultor sênior de planilhas e as ferramentas para conferir o próprio trabalho. Veja o auditor numa planilha de funil de exemplo com os erros de sempre:
+
+<p align="center"><img src="docs/ilustracao-auditor-pt.jpg" alt="Ilustração: um feixe de laser vermelho varre uma planilha num monitor em sala escura, enquadrando um 470 digitado no meio dos resultados de fórmula e a fórmula =MÉDIA(F2:F29), enquanto uma mão de luva descansa na mesa" width="720"></p>
+<p align="center"><em>Ilustração. A saída real do auditor está logo abaixo.</em></p>
 
 ```text
 $ python3 scripts/auditar_planilha.py exemplos/planilha-de-funil-com-erros.xlsx --saida relatorio.md
@@ -207,6 +224,7 @@ $ python3 scripts/traduzir_formula.py --de ingles --para portugues '=IF(OR(F3=""
 | `references/` | 8 estudos: localidade e armadilhas de funções, regras de interface, sistema de design e antipadrões, filtros por período, métricas de funil, Apps Script, rotas de criação, limites e Gemini |
 | `evals/evals.json` | Pedidos de teste com critérios de aprovação |
 | `exemplos/` | A planilha de exemplo com erros e o relatório da auditoria |
+| `docs/` | Imagens do README (inglês e português) |
 
 **O que a skill gera durante o uso:** arquivos `.xlsx` (para importar, ou enviados ao Google Drive se o conector estiver ligado), relatórios de auditoria em Markdown e código de Apps Script para você colar. Quando você pede um ajuste pontual, ela muda só aquilo e aponta o resto.
 
